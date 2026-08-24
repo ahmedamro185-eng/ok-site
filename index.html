@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>ممكن تسمعيني دقيقة؟</title>
+
+<style>
+:root{
+  --bg1:#fff1f7;
+  --bg2:#f7efff;
+  --bg3:#ffeef3;
+  --ink:#3a2a3a;
+  --ink-soft:#7a6478;
+  --rose:#e85d8a;
+  --rose-deep:#d94577;
+  --lav:#b39ddb;
+  --glass:rgba(255,255,255,.58);
+  --glass-border:rgba(255,255,255,.78);
+  --shadow:0 20px 60px -20px rgba(180,90,140,.35);
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:
+    "Segoe UI",
+    Tahoma,
+    "Cairo",
+    "Noto Kufi Arabic",
+    system-ui,
+    sans-serif;
+
+  color:var(--ink);
+
+  background:
+    linear-gradient(
+      120deg,
+      var(--bg1),
+      var(--bg2),
+      var(--bg3)
+    );
+
+  background-size:300% 300%;
+  animation:bgshift 18s ease infinite;
+
+  min-height:100vh;
+  position:relative;
+}
+
+button{
+  font-family:inherit;
+}
+
+@keyframes bgshift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* =========================
+   Background
+========================= */
+
+.glow{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:.5;
+  pointer-events:none;
+  z-index:0;
+}
+
+.glow1{
+  width:340px;
+  height:340px;
+  background:#f6b8d0;
+  top:-80px;
+  right:-80px;
+  animation:float1 22s ease-in-out infinite;
+}
+
+.glow2{
+  width:300px;
+  height:300px;
+  background:#c9b3f0;
+  bottom:-60px;
+  left:-60px;
+  animation:float2 26s ease-in-out infinite;
+}
+
+.glow3{
+  width:220px;
+  height:220px;
+  background:#fff;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:float3 20s ease-in-out infinite;
+}
+
+@keyframes float1{
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(-30px,30px);}
+}
+
+@keyframes float2{
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(30px,-20px);}
+}
+
+@keyframes float3{
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.15);
+  }
+}
+
+/* =========================
+   Hearts
+========================= */
+
+.heart{
+  position:fixed;
+  bottom:-40px;
+  pointer-events:none;
+  z-index:1;
+  color:var(--rose);
+  animation:rise linear forwards;
+}
+
+@keyframes rise{
+  0%{
+    transform:translateY(0) rotate(0);
+    opacity:0;
+  }
+  10%{opacity:.8;}
+  90%{opacity:.6;}
+  100%{
+    transform:translateY(-110vh) rotate(20deg);
+    opacity:0;
+  }
+}
+
+/* =========================
+   Password
+========================= */
+
+#passwordScreen{
+  position:fixed;
+  inset:0;
+  z-index:999;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:24px;
+
+  background:
+    linear-gradient(
+      120deg,
+      var(--bg1),
+      var(--bg2),
+      var(--bg3)
+    );
+
+  background-size:300% 300%;
+  animation:bgshift 18s ease infinite;
+
+  transition:
+    opacity .5s ease,
+    visibility .5s ease;
+}
+
+#passwordScreen.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.password-card{
+  width:100%;
+  max-width:430px;
+
+  padding:36px 28px;
+
+  text-align:center;
+
+  background:var(--glass);
+
+  border:1px solid var(--glass-border);
+
+  border-radius:30px;
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  box-shadow:var(--shadow);
+
+  animation:passwordIn .7s ease both;
+}
+
+@keyframes passwordIn{
+  from{
+    opacity:0;
+    transform:translateY(25px) scale(.95);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.password-icon{
+  font-size:52px;
+  margin-bottom:10px;
+  animation:pulse 1.5s ease-in-out infinite;
+}
+
+.password-title{
+  margin:0 0 22px;
+  font-size:clamp(24px,6vw,32px);
+  font-weight:800;
+}
+
+.password-input{
+  width:100%;
+  height:54px;
+
+  border:1px solid rgba(220,150,180,.35);
+  border-radius:16px;
+
+  background:rgba(255,255,255,.7);
+
+  outline:none;
+
+  text-align:center;
+
+  font-size:20px;
+  letter-spacing:6px;
+
+  color:var(--ink);
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.password-input:focus{
+  border-color:var(--rose);
+
+  box-shadow:
+    0 0 0 4px
+    rgba(232,93,138,.12);
+}
+
+.password-btn{
+  width:100%;
+  margin-top:14px;
+}
+
+.password-error{
+  min-height:24px;
+  margin-top:12px;
+
+  color:#c83e68;
+  font-size:14px;
+
+  opacity:0;
+  transition:opacity .2s ease;
+}
+
+.password-error.show{
+  opacity:1;
+}
+
+.password-shake{
+  animation:shake .35s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-7px);}
+  50%{transform:translateX(7px);}
+  75%{transform:translateX(-5px);}
+}
+
+/* =========================
+   Loading
+========================= */
+
+#loading{
+  position:fixed;
+  inset:0;
+  z-index:100;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  background:
+    linear-gradient(
+      120deg,
+      var(--bg1),
+      var(--bg2)
+    );
+
+  transition:opacity .5s ease;
+}
+
+#loading .love{
+  font-size:54px;
+  animation:pulse 1s ease-in-out infinite;
+}
+
+#loading p{
+  margin-top:14px;
+  color:var(--ink-soft);
+  font-size:16px;
+
+  opacity:0;
+  animation:fadein .5s ease .3s forwards;
+}
+
+#loading.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+}
+
+@keyframes fadein{
+  to{opacity:1;}
+}
+
+/* =========================
+   Main
+========================= */
+
+.wrap{
+  position:relative;
+  z-index:2;
+
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:24px;
+}
+
+.section{
+  width:100%;
+  max-width:640px;
+
+  display:none;
+  text-align:center;
+}
+
+.section.active{
+  display:block;
+  animation:sectionIn .6s ease both;
+}
+
+@keyframes sectionIn{
+  from{
+    opacity:0;
+    transform:translateY(18px) scale(.98);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   Text
+========================= */
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+
+  background:var(--glass);
+
+  border:1px solid var(--glass-border);
+
+  padding:8px 18px;
+
+  border-radius:100px;
+
+  font-size:14px;
+
+  color:var(--rose-deep);
+
+  backdrop-filter:blur(10px);
+
+  margin-bottom:22px;
+
+  box-shadow:
+    0 8px 24px -12px
+    rgba(180,90,140,.3);
+
+  opacity:0;
+
+  animation:fadeup .7s ease .1s forwards;
+}
+
+h1{
+  font-size:clamp(26px,6vw,40px);
+  line-height:1.35;
+
+  margin:0 0 16px;
+
+  font-weight:800;
+
+  opacity:0;
+
+  animation:fadeup .7s ease .25s forwards;
+}
+
+.lead{
+  font-size:clamp(15px,3.6vw,18px);
+
+  color:var(--ink-soft);
+
+  line-height:1.9;
+
+  margin:0 0 34px;
+
+  opacity:0;
+
+  animation:fadeup .7s ease .4s forwards;
+}
+
+@keyframes fadeup{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn{
+  border:none;
+  cursor:pointer;
+
+  font-family:inherit;
+
+  font-size:16px;
+  font-weight:700;
+
+  padding:16px 36px;
+
+  border-radius:100px;
+
+  min-height:44px;
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    filter .18s ease;
+
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.btn:active{
+  transform:scale(.95);
+}
+
+.btn:focus-visible{
+  outline:3px solid var(--lav);
+  outline-offset:3px;
+}
+
+.btn-primary{
+  background:
+    linear-gradient(
+      135deg,
+      var(--rose),
+      var(--rose-deep)
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 14px 30px -10px
+    rgba(217,69,119,.55);
+
+  opacity:0;
+
+  animation:fadeup .7s ease .55s forwards;
+}
+
+.btn-primary:hover{
+  transform:scale(1.05);
+
+  box-shadow:
+    0 18px 36px -8px
+    rgba(217,69,119,.65);
+}
+
+/* =========================
+   Card
+========================= */
+
+.card{
+  background:var(--glass);
+
+  border:1px solid var(--glass-border);
+
+  border-radius:28px;
+
+  padding:clamp(24px,5vw,44px);
+
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+
+  box-shadow:var(--shadow);
+}
+
+/* =========================
+   Apology
+========================= */
+
+.apology-text p{
+  font-size:clamp(15px,3.6vw,17px);
+
+  line-height:2;
+
+  color:var(--ink);
+
+  margin:0 0 16px;
+
+  opacity:0;
+
+  transform:translateY(10px);
+}
+
+.apology-text p.show{
+  animation:paraIn .6s ease forwards;
+}
+
+@keyframes paraIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.continue-wrap{
+  margin-top:30px;
+  min-height:60px;
+}
+
+/* =========================
+   Question
+========================= */
+
+.question-wrap{
+  padding:20px 0 0;
+}
+
+.q-title{
+  font-size:clamp(24px,6vw,34px);
+
+  font-weight:800;
+
+  margin-bottom:10px;
+}
+
+.q-sub{
+  color:var(--ink-soft);
+
+  font-size:15px;
+
+  margin-bottom:8px;
+
+  line-height:1.8;
+}
+
+.buttons-area{
+  position:relative;
+
+  width:min(90vw,600px);
+
+  height:280px;
+
+  margin:34px auto 0;
+}
+
+.yes-slot{
+  position:absolute;
+
+  left:50%;
+  top:36%;
+
+  transform:translate(-50%,-50%);
+
+  z-index:2;
+}
+
+.no-btn{
+  position:absolute;
+
+  left:50%;
+  top:70%;
+
+  transform:translate(-50%,-50%);
+
+  background:#fff;
+
+  color:#a05070;
+
+  border:2px solid #f3c6d8;
+
+  box-shadow:
+    0 10px 20px -10px
+    rgba(180,90,140,.3);
+
+  transition:
+    top .28s cubic-bezier(.34,1.56,.64,1),
+    left .28s cubic-bezier(.34,1.56,.64,1),
+    transform .18s ease;
+
+  white-space:nowrap;
+
+  z-index:3;
+}
+
+.bubble{
+  position:absolute;
+
+  background:#fff;
+
+  color:var(--rose-deep);
+
+  padding:8px 16px;
+
+  border-radius:14px;
+
+  font-size:13px;
+  font-weight:700;
+
+  box-shadow:
+    0 8px 20px -8px
+    rgba(180,90,140,.4);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transform:
+    translate(-50%,-50%)
+    scale(.8);
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+
+  white-space:nowrap;
+
+  z-index:5;
+}
+
+.bubble.show{
+  opacity:1;
+
+  transform:
+    translate(-50%,-50%)
+    scale(1);
+}
+
+/* =========================
+   Success
+========================= */
+
+#successScreen{
+  display:none;
+}
+
+#successScreen.active{
+  display:block;
+  animation:sectionIn .6s ease both;
+}
+
+.big-emoji{
+  font-size:56px;
+
+  margin-bottom:6px;
+
+  animation:pop .6s ease;
+}
+
+@keyframes pop{
+  0%{
+    transform:scale(.4);
+    opacity:0;
+  }
+
+  70%{
+    transform:scale(1.15);
+  }
+
+  100%{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* =========================
+   Confetti
+========================= */
+
+.confetti-piece{
+  position:fixed;
+
+  top:-20px;
+
+  z-index:60;
+
+  pointer-events:none;
+
+  border-radius:2px;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media(max-width:420px){
+
+  .wrap{
+    padding:18px;
+  }
+
+  .card{
+    border-radius:24px;
+  }
+
+  .buttons-area{
+    width:94vw;
+    height:270px;
+  }
+
+  .btn{
+    padding:15px 26px;
+    font-size:15px;
+  }
+
+  .password-card{
+    padding:30px 22px;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  *,
+  *::before,
+  *::after{
+
+    animation-duration:.01ms !important;
+
+    animation-iteration-count:1 !important;
+
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+
+
+<!-- =========================
+     PASSWORD
+========================= -->
+
+<div id="passwordScreen">
+
+  <div
+    class="password-card"
+    id="passwordCard"
+  >
+
+    <div class="password-icon">
+      🔐
+    </div>
+
+    <h1 class="password-title">
+      اكتبي الباسورد
+    </h1>
+
+    <input
+      id="passwordInput"
+      class="password-input"
+      type="password"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="4"
+      placeholder="••••"
+      aria-label="الباسورد"
+    >
+
+    <button
+      class="btn btn-primary password-btn"
+      id="passwordBtn"
+      style="opacity:1;animation:none;"
+    >
+      دخول ❤️
+    </button>
+
+    <div
+      class="password-error"
+      id="passwordError"
+    >
+      الباسورد غلط 🥺
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     LOADING
+========================= -->
+
+<div id="loading">
+
+  <div class="love">
+    ❤️
+  </div>
+
+  <p>
+    ثانية بس...
+  </p>
+
+</div>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="wrap">
+
+  <!-- Page 1 -->
+
+  <section
+    class="section active"
+    id="section1"
+  >
+
+    <span class="badge">
+      💌 رسالة خاصة
+    </span>
+
+    <h1>
+      ممكن تسمعيني دقيقة؟ 🥺
+    </h1>
+
+    <p class="lead">
+      أنا عارف إنك زعلانة مني...<br>
+      وممكن أكون غلطت فعلًا،<br>
+      بس مش عايز أفضل سايبك زعلانة مني.
+    </p>
+
+    <button
+      class="btn btn-primary"
+      id="toPage2"
+    >
+      اقرأ رسالتي 💌
+    </button>
+
+  </section>
+
+
+  <!-- Page 2 -->
+
+  <section
+    class="section"
+    id="section2"
+  >
+
+    <div class="card">
+
+      <div
+        class="apology-text"
+        id="apologyText"
+      ></div>
+
+      <div
+        class="continue-wrap"
+        id="continueWrap"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Question -->
+
+  <section
+    class="section"
+    id="section4"
+  >
+
+    <div class="question-wrap">
+
+      <div class="q-title">
+        طب...
+        <br>
+        ممكن تسامحيني؟ 🥺
+      </div>
+
+      <p class="q-sub">
+        مش بطلب منك تنسي،
+        <br>
+        بس بطلب فرصة أصلح اللي حصل ❤️
+      </p>
+
+      <div
+        class="buttons-area"
+        id="buttonsArea"
+      >
+
+        <div class="yes-slot">
+
+          <button
+            class="btn btn-primary"
+            id="yesBtn"
+            style="opacity:1;animation:none;"
+          >
+            آه، سامحتيني ❤️
+          </button>
+
+        </div>
+
+        <button
+          class="btn no-btn"
+          id="noBtn"
+          aria-label="لأ، لسه زعلانة"
+        >
+          لأ، لسه زعلانة 😭
+        </button>
+
+        <div
+          class="bubble"
+          id="bubble"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Success -->
+
+  <section
+    class="section"
+    id="successScreen"
+  >
+
+    <div class="card">
+
+      <div class="big-emoji">
+        🥹❤️
+      </div>
+
+      <h1 style="font-size:26px;">
+        أحلى خبر في اليوم!
+      </h1>
+
+      <p class="lead">
+        سامحتني بجد؟ 🥹❤️
+      </p>
+
+      <p
+        class="lead"
+        style="margin-top:-18px;"
+      >
+        وعد مني إني هحاول أصلح اللي حصل،
+        <br>
+        وأوعدك مش هيتكرر تاني. ❤️
+      </p>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<script>
+
+(function(){
+
+"use strict";
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+const CORRECT_PASSWORD = "2319";
+
+const passwordScreen =
+  document.getElementById("passwordScreen");
+
+const passwordCard =
+  document.getElementById("passwordCard");
+
+const passwordInput =
+  document.getElementById("passwordInput");
+
+const passwordBtn =
+  document.getElementById("passwordBtn");
+
+const passwordError =
+  document.getElementById("passwordError");
+
+
+function checkPassword(){
+
+  const value =
+    passwordInput.value.trim();
+
+  if(value === CORRECT_PASSWORD){
+
+    passwordError.classList.remove("show");
+
+    passwordScreen.classList.add("hide");
+
+    setTimeout(function(){
+
+      passwordScreen.style.display =
+        "none";
+
+      passwordInput.value = "";
+
+      showLoading();
+
+    },500);
+
+  }else{
+
+    passwordError.classList.add("show");
+
+    passwordCard.classList.remove(
+      "password-shake"
+    );
+
+    void passwordCard.offsetWidth;
+
+    passwordCard.classList.add(
+      "password-shake"
+    );
+
+    passwordInput.value = "";
+
+    passwordInput.focus();
+
+  }
+
+}
+
+
+passwordBtn.addEventListener(
+  "click",
+  checkPassword
+);
+
+
+passwordInput.addEventListener(
+  "keydown",
+  function(e){
+
+    if(e.key === "Enter"){
+      checkPassword();
+    }
+
+  }
+);
+
+
+/* =========================
+   Loading
+========================= */
+
+function showLoading(){
+
+  const loading =
+    document.getElementById("loading");
+
+  loading.style.display = "flex";
+
+  setTimeout(function(){
+
+    loading.classList.add("hide");
+
+    setTimeout(function(){
+
+      loading.style.display =
+        "none";
+
+    },500);
+
+  },1000);
+
+}
+
+
+/* =========================
+   Hearts
+========================= */
+
+const hearts = [
+  "❤️",
+  "💗",
+  "💕",
+  "💖"
+];
+
+
+function spawnHeart(){
+
+  const heart =
+    document.createElement("div");
+
+  heart.className =
+    "heart";
+
+  heart.textContent =
+    hearts[
+      Math.floor(
+        Math.random() *
+        hearts.length
+      )
+    ];
+
+  heart.style.fontSize =
+    14 +
+    Math.random() * 16 +
+    "px";
+
+  heart.style.left =
+    Math.random() * 94 +
+    "vw";
+
+  const duration =
+    8 +
+    Math.random() * 7;
+
+  heart.style.animationDuration =
+    duration + "s";
+
+  document.body.appendChild(
+    heart
+  );
+
+  setTimeout(
+    function(){
+      heart.remove();
+    },
+    duration * 1000 + 300
+  );
+
+}
+
+
+setInterval(
+  spawnHeart,
+  1100
+);
+
+
+for(let i=0;i<4;i++){
+
+  setTimeout(
+    spawnHeart,
+    i * 350
+  );
+
+}
+
+
+/* =========================
+   Navigation
+========================= */
+
+function goTo(id){
+
+  const current =
+    document.querySelector(
+      ".section.active"
+    );
+
+  const next =
+    document.getElementById(id);
+
+  if(!next || current === next){
+    return;
+  }
+
+  if(current){
+    current.classList.remove(
+      "active"
+    );
+  }
+
+  next.classList.add(
+    "active"
+  );
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* =========================
+   Page 1
+========================= */
+
+document
+  .getElementById("toPage2")
+  .addEventListener(
+    "click",
+    function(){
+
+      goTo("section2");
+
+      startApologyReveal();
+
+    }
+  );
+
+
+/* =========================
+   Apology
+========================= */
+
+const apologyText = [
+
+  "أنا آسف ❤️",
+
+  "عارف إن كلمة \"آسف\" لوحدها مش كفاية، وعارف إن اللي حصل ضايقك.",
+
+  "يمكن أنا مكنتش أقصد أزعلك، بس ده مش معناه إن زعلك مش مهم.",
+
+  "أنا بجد مش حابب أشوفك زعلانة مني، لأنك شخص مهم جدًا بالنسبالي.",
+
+  "وأنا آسف تاني لو قلت كلام ملوش لازمة أو ضايقك بأي شكل.",
+
+  "وعد إني هحاول أكون أحسن، ومش هكرر الموضوع ده تاني. ❤️"
+
+];
+
+
+let apologyStarted = false;
+
+
+function startApologyReveal(){
+
+  if(apologyStarted){
+    return;
+  }
+
+  apologyStarted = true;
+
+  const container =
+    document.getElementById(
+      "apologyText"
+    );
+
+
+  apologyText.forEach(
+    function(line,index){
+
+      const p =
+        document.createElement("p");
+
+      p.textContent = line;
+
+      container.appendChild(p);
+
+      setTimeout(
+        function(){
+          p.classList.add("show");
+        },
+        250 + index * 420
+      );
+
+    }
+  );
+
+
+  const totalTime =
+    250 +
+    apologyText.length * 420 +
+    500;
+
+
+  setTimeout(
+    function(){
+
+      const wrap =
+        document.getElementById(
+          "continueWrap"
+        );
+
+      const button =
+        document.createElement(
+          "button"
+        );
+
+      button.className =
+        "btn btn-primary";
+
+      button.style.opacity =
+        "1";
+
+      button.style.animation =
+        "fadeup .6s ease forwards";
+
+      button.textContent =
+        "كمّل 🥺";
+
+
+      button.addEventListener(
+        "click",
+        function(){
+
+          goTo("section4");
+
+        }
+      );
+
+
+      wrap.appendChild(button);
+
+    },
+    totalTime
+  );
+
+}
+
+
+/* =========================
+   No Button
+========================= */
+
+const area =
+  document.getElementById(
+    "buttonsArea"
+  );
+
+const noBtn =
+  document.getElementById(
+    "noBtn"
+  );
+
+const yesBtn =
+  document.getElementById(
+    "yesBtn"
+  );
+
+const bubble =
+  document.getElementById(
+    "bubble"
+  );
+
+
+let noAttempts = 0;
+
+let lastMove = 0;
+
+const cooldown = 360;
+
+
+const noMessages = [
+
+  "متأكدة؟ 🥺",
+
+  "طب فكري كمان مرة 😭",
+
+  "بلاش لأ دي 😂",
+
+  "أنا آسف والله ❤️",
+
+  "اديني فرصة بس 🥹",
+
+  "مش هسيبك تدوسي عليها 😂",
+
+  "طب سامحيني بقى ❤️",
+
+  "إنتِ قلبك مش قاسي كده 😭"
+
+];
+
+
+const noStages = [
+
+  {
+    min:0,
+    text:"لأ، لسه زعلانة 😭"
+  },
+
+  {
+    min:3,
+    text:"لأ 😭"
+  },
+
+  {
+    min:5,
+    text:"مش هسامح 😤"
+  },
+
+  {
+    min:8,
+    text:"برضه لأ؟ 😭"
+  }
+
+];
+
+
+function updateNoText(){
+
+  let text =
+    noStages[0].text;
+
+  for(
+    const stage of noStages
+  ){
+
+    if(
+      noAttempts >= stage.min
+    ){
+
+      text =
+        stage.text;
+
+    }
+
+  }
+
+  noBtn.textContent =
+    text;
+
+}
+
+
+function getBounds(){
+
+  const rect =
+    area.getBoundingClientRect();
+
+  const btnRect =
+    noBtn.getBoundingClientRect();
+
+  const padding = 10;
+
+  return {
+
+    width:rect.width,
+
+    height:rect.height,
+
+    buttonWidth:btnRect.width,
+
+    buttonHeight:btnRect.height,
+
+    padding:padding
+
+  };
+
+}
+
+
+function moveNoButton(){
+
+  const now =
+    Date.now();
+
+  if(
+    now - lastMove <
+    cooldown
+  ){
+
+    return;
+
+  }
+
+  lastMove = now;
+
+  noAttempts++;
+
+  updateNoText();
+
+
+  const bounds =
+    getBounds();
+
+
+  const minX =
+    bounds.padding;
+
+  const maxX =
+    Math.max(
+      minX,
+      bounds.width -
+      bounds.buttonWidth -
+      bounds.padding
+    );
+
+
+  const minY =
+    bounds.padding;
+
+  const maxY =
+    Math.max(
+      minY,
+      bounds.height -
+      bounds.buttonHeight -
+      bounds.padding
+    );
+
+
+  const yesRect =
+    yesBtn.getBoundingClientRect();
+
+  const areaRect =
+    area.getBoundingClientRect();
+
+
+  const yesX =
+    yesRect.left -
+    areaRect.left +
+    yesRect.width / 2;
+
+
+  const yesY =
+    yesRect.top -
+    areaRect.top +
+    yesRect.height / 2;
+
+
+  let x;
+  let y;
+
+  let attempts = 0;
+
+
+  do{
+
+    x =
+      minX +
+      Math.random() *
+      (maxX - minX);
+
+    y =
+      minY +
+      Math.random() *
+      (maxY - minY);
+
+    attempts++;
+
+  }while(
+
+    Math.hypot(
+
+      x +
+      bounds.buttonWidth / 2 -
+      yesX,
+
+      y +
+      bounds.buttonHeight / 2 -
+      yesY
+
+    ) < 110
+
+    &&
+
+    attempts < 20
+
+  );
+
+
+  noBtn.style.left =
+    (
+      x +
+      bounds.buttonWidth / 2
+    ) + "px";
+
+
+  noBtn.style.top =
+    (
+      y +
+      bounds.buttonHeight / 2
+    ) + "px";
+
+
+  const rotation =
+    Math.random() > .5
+      ? -5
+      : 5;
+
+
+  noBtn.style.transform =
+    "translate(-50%,-50%) " +
+    "scale(.92) " +
+    "rotate(" +
+    rotation +
+    "deg)";
+
+
+  setTimeout(
+    function(){
+
+      noBtn.style.transform =
+        "translate(-50%,-50%) " +
+        "scale(1) " +
+        "rotate(0deg)";
+
+    },
+    180
+  );
+
+
+  const message =
+    noMessages[
+      (noAttempts - 1) %
+      noMessages.length
+    ];
+
+
+  bubble.textContent =
+    message;
+
+
+  bubble.style.left =
+    (
+      x +
+      bounds.buttonWidth / 2
+    ) + "px";
+
+
+  bubble.style.top =
+    (
+      y - 26
+    ) + "px";
+
+
+  bubble.classList.add(
+    "show"
+  );
+
+
+  clearTimeout(
+    bubble._timeout
+  );
+
+
+  bubble._timeout =
+    setTimeout(
+      function(){
+
+        bubble.classList.remove(
+          "show"
+        );
+
+      },
+      1500
+    );
+
+
+  const glow =
+    Math.min(
+      10 +
+      noAttempts * 2,
+      34
+    );
+
+
+  yesBtn.style.boxShadow =
+    "0 14px 30px -10px " +
+    "rgba(217,69,119,.55)," +
+    "0 0 " +
+    glow +
+    "px " +
+    "rgba(232,93,138,.55)";
+
+
+  if(
+    noAttempts === 4
+  ){
+
+    yesBtn.textContent =
+      "آه بقى، سامحتيني ❤️";
+
+  }
+
+}
+
+
+/* =========================
+   Desktop
+========================= */
+
+area.addEventListener(
+  "mousemove",
+  function(e){
+
+    const rect =
+      noBtn.getBoundingClientRect();
+
+
+    const centerX =
+      rect.left +
+      rect.width / 2;
+
+
+    const centerY =
+      rect.top +
+      rect.height / 2;
+
+
+    const distance =
+      Math.hypot(
+
+        e.clientX -
+        centerX,
+
+        e.clientY -
+        centerY
+
+      );
+
+
+    if(distance < 125){
+
+      moveNoButton();
+
+    }
+
+  }
+);
+
+
+/* =========================
+   Mobile
+========================= */
+
+noBtn.addEventListener(
+  "touchstart",
+  function(e){
+
+    e.preventDefault();
+
+    moveNoButton();
+
+  },
+  {
+    passive:false
+  }
+);
+
+
+noBtn.addEventListener(
+  "click",
+  function(e){
+
+    e.preventDefault();
+
+    moveNoButton();
+
+  }
+);
+
+
+/* =========================
+   YES
+========================= */
+
+yesBtn.addEventListener(
+  "click",
+  function(){
+
+    noBtn.style.pointerEvents =
+      "none";
+
+    noBtn.style.display =
+      "none";
+
+    launchConfetti();
+
+    setTimeout(
+      function(){
+
+        goTo("successScreen");
+
+      },
+      350
+    );
+
+  }
+);
+
+
+/* =========================
+   Confetti
+========================= */
+
+function launchConfetti(){
+
+  const colors = [
+    "#e85d8a",
+    "#d94577",
+    "#b39ddb",
+    "#ffd166",
+    "#ffffff"
+  ];
+
+
+  for(
+    let i=0;
+    i<70;
+    i++
+  ){
+
+    setTimeout(
+      function(){
+
+        const confetti =
+          document.createElement(
+            "div"
+          );
+
+
+        confetti.className =
+          "confetti-piece";
+
+
+        const size =
+          6 +
+          Math.random() * 6;
+
+
+        confetti.style.width =
+          size + "px";
+
+
+        confetti.style.height =
+          size * 1.4 +
+          "px";
+
+
+        confetti.style.background =
+          colors[
+            Math.floor(
+              Math.random() *
+              colors.length
+            )
+          ];
+
+
+        confetti.style.left =
+          Math.random() *
+          100 +
+          "vw";
+
+
+        const duration =
+          2.2 +
+          Math.random() *
+          1.6;
+
+
+        confetti.style.transition =
+          "transform " +
+          duration +
+          "s ease-in, " +
+          "opacity " +
+          duration +
+          "s ease-in";
+
+
+        document.body.appendChild(
+          confetti
+        );
+
+
+        requestAnimationFrame(
+          function(){
+
+            confetti.style.transform =
+              "translateY(" +
+              (
+                window.innerHeight +
+                60
+              ) +
+              "px) rotate(" +
+              (
+                Math.random() *
+                720 -
+                360
+              ) +
+              "deg)";
+
+            confetti.style.opacity =
+              "0";
+
+          }
+        );
+
+
+        setTimeout(
+          function(){
+
+            confetti.remove();
+
+          },
+          duration * 1000 + 300
+        );
+
+
+      },
+      i * 20
+    );
+
+  }
+
+}
+
+})();
+</script>
+
+</body>
+</html>
